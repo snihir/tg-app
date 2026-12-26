@@ -1,69 +1,175 @@
 <!DOCTYPE html>
-<html lang="uk">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <title>TG Mini App</title>
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <style>
-    body {
-      margin: 0;
-      padding: 24px 16px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--tg-theme-bg-color, #fff);
-      color: var(--tg-theme-text-color, #000);
-      text-align: center;
-    }
-    h1 { margin: 0 0 8px; }
-    p { color: var(--tg-theme-hint-color, #888); margin: 0 0 24px; }
-    button {
-      background: var(--tg-theme-button-color, #2481cc);
-      color: var(--tg-theme-button-text-color, #fff);
-      border: 0;
-      border-radius: 10px;
-      padding: 12px 24px;
-      font-size: 16px;
-      cursor: pointer;
-    }
-    pre {
-      margin: 24px auto 0;
-      max-width: 480px;
-      padding: 12px;
-      text-align: left;
-      font-size: 12px;
-      overflow: auto;
-      border-radius: 10px;
-      background: var(--tg-theme-secondary-bg-color, #f1f1f1);
-    }
-  </style>
-</head>
-<body>
-  <h1 id="greeting">Привіт!</h1>
-  <p>Це стартова сторінка для тесту Telegram Mini App.</p>
-  <button id="btn">Натисни мене</button>
-  <pre id="info"></pre>
+<html lang="uk"><head><meta charset="utf-8"><title>Долина Скарабея</title>
+<meta name="claude:search" content="Ігровий слот на три барабани в єгипетському стилі на віртуальні монети. Гравець вибирає ставку, крутить барабани, чує музику та звуки виграшу, дивиться таблицю виплат і перевіряє відсоток повернення симуляцією. Золота рамка з колонами, захід сонця над пірамідами. Slot machine, casino game prototype.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--navy:#0a1c50;--deep:#050f30;--gold:#ffcb45;--sand:#ffe9bd;--ruby:#c4122f}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:#3a1530 url(bg.webp) center/cover fixed;color:var(--sand);font:700 17px/1.4 Philosopher,Georgia,serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;min-height:44px;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}button:disabled{opacity:.5;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#app{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(4px,1.2vh,14px);padding:10px 12px 14px;background:linear-gradient(#12062a66,#12062a22 40%,#12062a88);overflow:clip}
+header{width:min(100%,860px);display:flex;align-items:center;gap:8px}
+h1{margin:0;flex:1;font-size:clamp(24px,4.6vw,38px);line-height:1.05;color:#fff3cf;text-shadow:0 2px 0 #6b2c05,0 4px 14px #0008}
+header button{background:var(--navy);border-radius:10px;padding:0 14px}header .ic{width:44px;padding:0;display:grid;place-items:center}.ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ic .off{display:none}.ic[aria-pressed=false]{color:#8fa3dd}.ic[aria-pressed=false] .off{display:inline}
+#stage{--w:min(94vw,820px,calc((100dvh - 276px)*1.12));position:relative;width:var(--w);aspect-ratio:1928/1722;flex:none;filter:drop-shadow(0 14px 22px #0009)}
+@media(max-width:600px){#stage{--w:min(124vw,calc((100dvh - 290px)*1.12))}}
+#stage>img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.reel{position:absolute;top:29.5%;height:49.2%;width:20.2%;overflow:hidden;contain:strict;background:linear-gradient(90deg,#020822aa,#02082200 22%,#02082200 78%,#020822aa),linear-gradient(#040b28,#12337e 34%,#163f97 50%,#12337e 66%,#040b28)}
+.reel:nth-child(1){left:16.3%}.reel:nth-child(2){left:39.8%}.reel:nth-child(3){left:63.2%}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(#020824e0,#02082400 24%,#02082400 76%,#020824e0)}
+.strip{position:absolute;inset-inline:0;top:0;will-change:transform}
+/* клітинка має жорсткий розмір, картинка лежить усередині й не може її розтягнути */
+.cell{position:relative;height:calc(var(--w)*.1465);overflow:hidden}
+.cell img{position:absolute;left:50%;top:50%;width:calc(var(--w)*.13);height:calc(var(--w)*.13);max-width:none;margin:calc(var(--w)*-.065) 0 0 calc(var(--w)*-.065);object-fit:contain}
+.won .cell{opacity:.32;transition:opacity .25s}.won .cell.hit{opacity:1}
+.hit img{animation:hit .42s ease-in-out infinite alternate}@keyframes hit{from{transform:scale(.96)}to{transform:scale(1.08)}}
+#line{position:absolute;left:16.6%;right:16.9%;top:45.9%;height:16.4%;border-block:2px solid #ffcb4566;pointer-events:none}
+#line.on{border-color:#fff2a8;box-shadow:0 0 18px #ffcb45aa,inset 0 0 18px #ffcb4555}
+.tense{box-shadow:inset 0 0 30px 6px #ffcb45}
+.coin{position:absolute;left:50%;top:58%;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6b8,#f5b81f 55%,#a86205);border:2px solid #7a4303;animation:fly 1.5s cubic-bezier(.2,.6,.5,1) both}
+@keyframes fly{0%{transform:translate(0,0) scale(.4);opacity:0}8%{opacity:1}45%{transform:translate(calc(var(--x)*.6),var(--y)) rotateY(540deg)}100%{transform:translate(var(--x),46vh) rotateY(1260deg);opacity:.9}}
+#bigwin{position:absolute;inset:21% 0 auto;text-align:center;pointer-events:none;opacity:0;transform:scale(.5)}
+#bigwin.on{opacity:1;transform:none;transition:transform .45s cubic-bezier(.2,1.6,.4,1),opacity .2s}
+#bigwin span,#bigwin b{display:block;color:#ffe071;-webkit-text-stroke:calc(var(--w)*.012) #5a1202;paint-order:stroke fill;text-shadow:0 5px 18px #000}
+#bigwin span{font-size:calc(var(--w)*.075);line-height:1.1}#bigwin b{font-size:calc(var(--w)*.15);line-height:1;color:#fff6c8}
+</style>
+<main id="app">
+<header><h1>Долина Скарабея</h1><button class="ic" id="mus" aria-pressed="true" aria-label="Музика" title="Музика"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13M9 9l11-2"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="off" d="M3 3l18 18"/></svg></button><button class="ic" id="snd" aria-pressed="true" aria-label="Звуки" title="Звуки"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9ZM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="off" d="M3 3l18 18"/></svg></button><button id="info">Виплати</button></header>
+<div id="stage"><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div><div id="line"></div><img src="frame.webp" alt=""><div id="bigwin"><span></span><b></b></div></div>
+<style>
+#msg{margin:0 0 16px;min-height:1.3em;font-size:clamp(19px,3.4vw,27px);line-height:1.2;text-align:center;color:#fff3cf;text-shadow:0 2px 8px #000}
+#panel{width:min(100%,680px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;background:var(--navy);border-radius:20px;padding:10px 16px;box-shadow:inset 0 2px 0 #4d77d6,0 6px 0 var(--deep)}
+#panel small{display:block;font-size:14px;font-weight:400;color:#c9d6ff}#coins{font-size:clamp(24px,5vw,32px);line-height:1.1;color:var(--gold);font-variant-numeric:tabular-nums}
+#spin{width:clamp(92px,20vw,116px);aspect-ratio:1;margin-block:-22px;border-radius:50%;font-size:clamp(18px,4vw,22px);color:#fff;background:radial-gradient(circle at 40% 28%,#ff6a72,var(--ruby) 55%,#6d0318);box-shadow:0 0 0 6px #f0ae22,0 0 0 9px #7a4303,0 9px 12px 6px #0007}
+#spin:active:not(:disabled){transform:translateY(3px)}
+.bet{text-align:center}.bet div{display:flex;justify-content:center;align-items:center;gap:6px}.bet b{width:2.2em;font-size:22px}
+.bet button{width:44px;border-radius:50%;background:#2450b4;font-size:24px;line-height:1}
+.note{margin:6px 0 0;font-size:14px;font-weight:400;text-align:center;color:#fff3cf;text-shadow:0 1px 4px #000}
+</style>
+<p id="msg" role="status">Зберіть три однакові символи на лінії</p>
+<div id="panel"><div><small>Монети</small><div id="coins">1000</div></div><button id="spin">Крутити</button><div class="bet"><small>Ставка</small><div><button id="less" aria-label="Зменшити ставку">−</button><b id="bet">10</b><button id="more" aria-label="Збільшити ставку">+</button></div></div></div>
+<p class="note">Монети віртуальні: їх не можна купити або вивести.</p>
+</main>
+<style>
+dialog{width:min(92vw,520px);max-height:88dvh;overflow:auto;border:0;border-radius:20px;padding:22px;background:var(--navy);color:var(--sand);font-weight:400}dialog::backdrop{background:#050f30cc}
+dialog h2{margin:0 0 10px;font-size:28px;line-height:1.1}
+.pay{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:4px 14px;margin-bottom:14px}.pay img{width:52px;height:52px;object-fit:contain}.pay b{font-size:24px;color:var(--gold)}
+dialog p{margin:0 0 12px}dialog button{background:#2450b4;border-radius:10px;padding:0 16px;margin:0 8px 8px 0;font-weight:700}#close{background:var(--ruby)}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">Виплати</h2><div class="pay" id="pay"></div>
+<p>Рахується лише середня лінія. Виграш - це ставка, помножена на число в таблиці.</p>
+<p>У середньому гра повертає 96,35% ставок, решта 3,65% - перевага казино.</p>
+<p id="sim">Перевірте самі: зіграйте 1 000 000 спінів за мить.</p><button id="run">Перевірити</button><button id="close">Закрити</button></dialog>
+<script>
+{
+// Щоб замінити символ, поклади нову картинку й зміни src. n - скільки позицій із 20.
+const SYM=[
+ {name:'Скарабей',src:'scarab.webp',n:2,pay:100},
+ {name:'Анх',src:'ankh.webp',n:3,pay:30},
+ {name:'Око Гора',src:'eye.webp',n:4,pay:15},
+ {name:'Піраміда',src:'pyramid.webp',n:5,pay:10},
+ {name:'Туз',src:'ace.webp',n:6,pay:5}];
+const TWO=4,ONE=1,BETS=[10,20,50,100],START=1000;
+const REEL=SYM.flatMap((s,i)=>Array(s.n).fill(i));
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Чесне випадкове число 0..19 без перекосу
+const buf=new Uint32Array(4096);let at=4096;
+const LIM=2**32-2**32%20;
+const rnd=()=>{let v;do{if(at===4096){crypto.getRandomValues(buf);at=0}v=buf[at++]}while(v>=LIM);return REEL[v%20]};
+const mult=([a,b,c])=>{if(a===b&&b===c)return SYM[a].pay;const k=(a===0)+(b===0)+(c===0);return k===2?TWO:k===1?ONE:0};
 
-  <script>
-    const tg = window.Telegram.WebApp;
-    tg.ready();
-    tg.expand();
+let st={coins:START,bet:10,mus:true,snd:true},busy=false,rolls=[];
+const KEY='scarab-valley';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
+const fmt=n=>n.toLocaleString('uk-UA');
+const strips=[...document.querySelectorAll('.strip')];
+const cell=(i,blur)=>`<div class="cell"><img src="${blur?SYM[i].src.replace('.','-blur.'):SYM[i].src}" alt="${SYM[i].name}"></div>`;
+let grid=[[3,0,4],[4,2,1],[1,3,2]];
+const show=()=>{$('coins').textContent=fmt(st.coins);$('bet').textContent=st.bet;
+ $('spin').textContent=busy?'Стоп':st.coins<st.bet?'+1000':'Крутити';
+ $('less').disabled=busy||st.bet===BETS[0];$('more').disabled=busy||st.bet===BETS.at(-1)};
+const rest=r=>{strips[r].innerHTML=grid[r].map(i=>cell(i)).join('')};
 
-    const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
-    if (user) {
-      document.getElementById('greeting').textContent = 'Привіт, ' + user.first_name + '!';
-    }
+// --- Звук: файли mp3 поруч зі сторінкою
+const FX=['music','reel','stop1','stop2','stop3','click','start','back','win','big','jackpot','tension'],files={},snd={};
+FX.forEach(n=>{files[n]=fetch(n+'.mp3').then(r=>r.ok?r.arrayBuffer():null).catch(()=>null)});
+let ac,fx,mu,song;
+const wake=()=>{try{
+ if(ac){if(ac.state!=='running')ac.resume();return}
+ ac=new AudioContext();const out=ac.createDynamicsCompressor();out.threshold.value=-10;out.ratio.value=4;out.connect(ac.destination);
+ fx=ac.createGain();mu=ac.createGain();fx.connect(out);mu.connect(out);fx.gain.value=+st.snd;mu.gain.value=st.mus?.32:0;
+ FX.forEach(async n=>{const b=await files[n];if(!b)return;try{snd[n]=await ac.decodeAudioData(b)}catch{return}
+  if(n==='music'){song=play('music',1,{loop:[.2,40.2],to:mu})}});
+}catch{}};
+const play=(n,v=1,o={})=>{if(!ac||!snd[n])return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=snd[n];g.gain.value=v;s.connect(g).connect(o.to||fx);
+ if(o.loop){s.loop=true;[s.loopStart,s.loopEnd]=o.loop}
+ s.start(0,o.loop?o.loop[0]:0);return{stop(t=.06){const c=ac.currentTime;g.gain.setValueAtTime(g.gain.value,c);g.gain.linearRampToValueAtTime(0,c+t);s.stop(c+t+.02)}}};
+const duck=t=>{if(!mu||!st.mus)return;const c=ac.currentTime,g=mu.gain;g.cancelScheduledValues(c);g.setTargetAtTime(.07,c,.08);g.setTargetAtTime(.32,c+t,.6)};
+document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
 
-    document.getElementById('btn').addEventListener('click', () => {
-      tg.HapticFeedback && tg.HapticFeedback.impactOccurred('light');
-      tg.showAlert('Mini App працює!');
-    });
+// --- Барабан: відтяжка, рівний хід, зупинка з відскоком
+const roll=(r,next,tense)=>{
+ const s=strips[r],old=grid[r],n=calm?0:16+r*8+(tense?22:0);grid[r]=next;
+ const land=()=>{rest(r);s.parentNode.classList.remove('tense');play('stop'+(r+1),.9)};
+ if(!n)return new Promise(d=>setTimeout(()=>{land();d()},150*(r+1)));
+ // зверху запасний символ, щоб при відскоку не було порожнечі
+ s.innerHTML=cell(rnd())+next.map(i=>cell(i)).join('')+Array.from({length:n},(_,i)=>cell(rnd(),i>1&&i<n-1)).join('')+old.map(i=>cell(i)).join('');
+ const h=s.firstChild.getBoundingClientRect().height,y=k=>({transform:`translate3d(0,${-h*k}px,0)`}),T=260+n*46;
+ const a=s.animate([{...y(n+4),easing:'ease-out'},{...y(n+4.22),offset:110/T,easing:'cubic-bezier(.5,0,.8,.7)'},{...y(n+2.6),offset:230/T,easing:'linear'},{...y(.84),offset:1-170/T,easing:'cubic-bezier(.3,0,.4,1)'},y(1)],{duration:T,fill:'both'});
+ let hit=false;const thud=setTimeout(()=>{hit=true;play('stop'+(r+1),.9)},T-190);
+ rolls.push(a);
+ return a.finished.catch(()=>{}).then(()=>{clearTimeout(thud);a.cancel();rest(r);s.parentNode.classList.remove('tense');if(!hit)play('stop'+(r+1),.9)});
+};
+const coins=k=>{if(calm)return;for(let i=0;i<k;i++){const c=document.createElement('i');c.className='coin';c.style.cssText=`--x:${(Math.random()-.5)*640}px;--y:${-90-Math.random()*260}px;animation-delay:${Math.random()*k*.022}s`;$('stage').append(c);setTimeout(()=>c.remove(),1700+k*22)}};
+let turn=0;
+const count=(from,to,ms,put,id)=>{const t0=performance.now();const f=t=>{if(id!==turn)return;const p=Math.min(1,Math.max(0,(t-t0)/ms));put(Math.round(from+(to-from)*p));if(p<1)requestAnimationFrame(f)};calm?put(to):requestAnimationFrame(f)};
+const calmDown=()=>{$('line').className='';$('bigwin').className='';document.querySelectorAll('.won').forEach(e=>e.classList.remove('won'));document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'))};
 
-    document.getElementById('info').textContent = JSON.stringify({
-      platform: tg.platform,
-      version: tg.version,
-      colorScheme: tg.colorScheme,
-      user: user || null
-    }, null, 2);
-  </script>
-</body>
-</html>
+async function spin(){
+ if($('dlg').open)return;wake();
+ if(busy){rolls.forEach(a=>a.finish());return}
+ const id=++turn;calmDown();
+ if(st.coins<st.bet){st.coins+=1000;save();play('back',.8);$('msg').textContent='Додано 1000 безкоштовних монет';return show()}
+ busy=true;rolls=[];const bet=st.bet,line=[rnd(),rnd(),rnd()],m=mult(line),win=bet*m;
+ // результат відомий і збережений ще до анімації
+ st.coins+=win-bet;save();const total=st.coins;st.coins=total-win;
+ show();$('msg').textContent='Щасти!';play('start',.6);const whir=play('reel',.5,{loop:[.1,1.3]});
+ const tense=!calm&&line[0]===line[1]&&line[0]<4;let ten;
+ const R=line.map((x,r)=>roll(r,[rnd(),x,rnd()],r===2&&tense));
+ R[1].then(()=>{if(tense&&rolls[2]?.playState==='running'){strips[2].parentNode.classList.add('tense');ten=play('tension',.7)}});
+ await Promise.all(R);whir?.stop();ten?.stop(.12);
+ st.coins=total;busy=false;show();
+ if(!m){$('msg').textContent=total<bet?'Монети закінчилися. Візьміть 1000 безкоштовно':'Цього разу без виграшу';return}
+ const three=line[0]===line[1]&&line[1]===line[2];
+ strips.forEach((s,r)=>{s.parentNode.classList.add('won');if(three||line[r]===0)s.children[1].classList.add('hit')});$('line').className='on';
+ if(m===1){$('msg').textContent=`Скарабей повертає ставку: ${fmt(win)}`;play('back',.5);return}
+ const top=m>=30,big=m>=10,ms=top?4200:big?2400:900;
+ play(top?'jackpot':big?'big':'win',.95);duck(top?6:big?4.5:2.5);coins(top?90:big?45:12);
+ count(total-win,total,ms,v=>{$('coins').textContent=fmt(v)},id);
+ if(big){$('bigwin').className='on';$('bigwin').firstChild.textContent=top?'Скарб фараона':'Великий виграш';count(0,win,ms,v=>{$('bigwin').lastChild.textContent=fmt(v)},id);
+  setTimeout(()=>{if(id===turn)$('bigwin').className=''},ms+2200)}
+ $('msg').textContent=`Виграш ${fmt(win)} (×${m})`;
+}
+const step=d=>{if(busy)return;turn++;wake();play('click',.7);st.bet=BETS[Math.max(0,Math.min(BETS.length-1,BETS.indexOf(st.bet)+d))];save();show()};
+$('spin').onclick=spin;$('less').onclick=()=>step(-1);$('more').onclick=()=>step(1);
+addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&!e.target.closest('button,dialog')){e.preventDefault();spin()}});
+const tog=()=>{for(const k of['mus','snd'])$(k).setAttribute('aria-pressed',st[k])};
+$('snd').onclick=()=>{st.snd=!st.snd;wake();if(fx)fx.gain.value=+st.snd;play('click',.7);tog();save()};
+$('mus').onclick=()=>{st.mus=!st.mus;wake();if(mu){mu.gain.cancelScheduledValues(0);mu.gain.value=st.mus?.32:0}tog();save()};
+$('info').onclick=()=>{wake();play('click',.7);$('dlg').showModal()};$('close').onclick=()=>$('dlg').close();
+$('pay').innerHTML=SYM.map(s=>`<img src="${s.src}" alt=""><span>${s.name}, три однакові</span><b>×${s.pay}</b>`).join('')+`<img src="scarab.webp" alt=""><span>Два скарабеї</span><b>×${TWO}</b><img src="scarab.webp" alt=""><span>Один скарабей</span><b>×${ONE}</b>`;
+$('run').onclick=()=>{let t=0,h=0;const N=1e6;for(let i=0;i<N;i++){const m=mult([rnd(),rnd(),rnd()]);t+=m;h+=m>0}
+ const p=x=>(x*100/N).toFixed(2).replace('.',',');$('sim').textContent=`Повернення: ${p(t)}%. Виплата була у ${p(h)}% спінів.`};
+
+const start=d=>{if(!d||!d.coins&&d.coins!==0)try{d=JSON.parse(localStorage.getItem(KEY))}catch{}
+ if(d&&Number.isSafeInteger(d.coins)&&d.coins>=0&&BETS.includes(d.bet))st={coins:d.coins,bet:d.bet,mus:d.mus!==false,snd:d.snd!==false};
+ SYM.forEach(s=>{new Image().src=s.src.replace('.','-blur.')});[0,1,2].forEach(rest);tog();show()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>{try{return JSON.parse(localStorage.getItem(KEY))||st}catch{return st}});
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
