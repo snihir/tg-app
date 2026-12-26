@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>TG Mini App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--tg-theme-bg-color, #fff);
+      color: var(--tg-theme-text-color, #000);
+      text-align: center;
+    }
+    h1 { margin: 0 0 8px; }
+    p { color: var(--tg-theme-hint-color, #888); margin: 0 0 24px; }
+    button {
+      background: var(--tg-theme-button-color, #2481cc);
+      color: var(--tg-theme-button-text-color, #fff);
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 24px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    pre {
+      margin: 24px auto 0;
+      max-width: 480px;
+      padding: 12px;
+      text-align: left;
+      font-size: 12px;
+      overflow: auto;
+      border-radius: 10px;
+      background: var(--tg-theme-secondary-bg-color, #f1f1f1);
+    }
+  </style>
+</head>
+<body>
+  <h1 id="greeting">Привіт!</h1>
+  <p>Це стартова сторінка для тесту Telegram Mini App.</p>
+  <button id="btn">Натисни мене</button>
+  <pre id="info"></pre>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+
+    const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+    if (user) {
+      document.getElementById('greeting').textContent = 'Привіт, ' + user.first_name + '!';
+    }
+
+    document.getElementById('btn').addEventListener('click', () => {
+      tg.HapticFeedback && tg.HapticFeedback.impactOccurred('light');
+      tg.showAlert('Mini App працює!');
+    });
+
+    document.getElementById('info').textContent = JSON.stringify({
+      platform: tg.platform,
+      version: tg.version,
+      colorScheme: tg.colorScheme,
+      user: user || null
+    }, null, 2);
+  </script>
+</body>
+</html>
