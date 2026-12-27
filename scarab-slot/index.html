@@ -1,81 +1,113 @@
 <!DOCTYPE html>
-<html lang="uk"><head><meta charset="utf-8"><title>Долина Скарабея</title>
-<meta name="claude:search" content="Ігровий слот на три барабани в єгипетському стилі на віртуальні монети. Гравець вибирає ставку, крутить барабани, чує музику та звуки виграшу, дивиться таблицю виплат і перевіряє відсоток повернення симуляцією. Золота рамка з колонами, захід сонця над пірамідами. Slot machine, casino game prototype.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ru"><head><meta charset="utf-8"><title>Долина Скарабея</title>
+<meta name="claude:search" content="Игровой слот на три барабана в египетском стиле. Игрок выбирает ставку, крутит барабаны, слышит музыку и звуки выигрыша, смотрит таблицу выплат. Золотая рамка с колоннами, закат над пирамидами. Slot machine, casino game prototype.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&display=swap">
 <style>
 :root{color-scheme:dark;--navy:#0a1c50;--deep:#050f30;--gold:#ffcb45;--sand:#ffe9bd;--ruby:#c4122f}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}
-body{margin:0;background:#3a1530 url(bg.webp) center/cover fixed;color:var(--sand);font:700 17px/1.4 Philosopher,Georgia,serif;overflow-x:clip}
+body{margin:0;background:#3a1530 url(bg.webp) center/cover fixed;color:var(--sand);font:700 17px/1.4 Philosopher,Georgia,serif;overflow-x:clip;touch-action:manipulation;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
 button{font:inherit;color:inherit;cursor:pointer;border:0;min-height:44px;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}button:disabled{opacity:.5;cursor:default}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-#app{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(4px,1.2vh,14px);padding:10px 12px 14px;background:linear-gradient(#12062a66,#12062a22 40%,#12062a88);overflow:clip}
+#app{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(2px,.6vh,8px);padding:6px 12px 8px;background:linear-gradient(#12062a66,#12062a22 40%,#12062a88);overflow:clip}
 header{width:min(100%,860px);display:flex;align-items:center;gap:8px}
-h1{margin:0;flex:1;font-size:clamp(24px,4.6vw,38px);line-height:1.05;color:#fff3cf;text-shadow:0 2px 0 #6b2c05,0 4px 14px #0008}
+#back{position:fixed;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));z-index:5}
+#dock{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:calc(64px + env(safe-area-inset-bottom));z-index:5;display:flex;flex-direction:column;gap:10px}
+.dk{width:44px;height:44px;min-height:0;padding:0;display:grid;place-items:center;border-radius:50%;background:#00000059;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:1.5px solid #fff3cfd9;color:#fff;text-decoration:none;box-shadow:0 0 8px #0008}
+h1{margin:0;flex:1;text-align:center;font-size:clamp(24px,4.6vw,38px);line-height:1.05;color:#fff3cf;text-shadow:0 2px 0 #6b2c05,0 4px 14px #0008}
 header button{background:var(--navy);border-radius:10px;padding:0 14px}header .ic{width:44px;padding:0;display:grid;place-items:center}.ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ic .off{display:none}.ic[aria-pressed=false]{color:#8fa3dd}.ic[aria-pressed=false] .off{display:inline}
-#stage{--w:min(94vw,820px,calc((100dvh - 276px)*1.12));position:relative;width:var(--w);aspect-ratio:1928/1722;flex:none;filter:drop-shadow(0 14px 22px #0009)}
-@media(max-width:600px){#stage{--w:min(124vw,calc((100dvh - 290px)*1.12))}}
+#stage{--w:min(94vw,820px,calc((100dvh - 276px)*1.12));position:relative;width:var(--w);aspect-ratio:1928/1722;flex:none;filter:drop-shadow(0 14px 22px #0009);}
+@media(max-width:360px){.dk{width:40px;height:40px}}
+@media(max-width:600px){#stage{--w:min(124vw,calc((100dvh - 290px)*1.12))}#msg{padding:0 14px;letter-spacing:.04em;font-size:clamp(10px,3vw,16px)}#dock{flex-direction:row;gap:8px;bottom:auto;left:auto;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right))}}
 #stage>img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .reel{position:absolute;top:29.5%;height:49.2%;width:20.2%;overflow:hidden;contain:strict;background:linear-gradient(90deg,#020822aa,#02082200 22%,#02082200 78%,#020822aa),linear-gradient(#040b28,#12337e 34%,#163f97 50%,#12337e 66%,#040b28)}
 .reel:nth-child(1){left:16.3%}.reel:nth-child(2){left:39.8%}.reel:nth-child(3){left:63.2%}
-.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(#020824e0,#02082400 24%,#02082400 76%,#020824e0)}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(#02082499,#02082400 14%,#02082400 86%,#02082499)}
 .strip{position:absolute;inset-inline:0;top:0;will-change:transform}
 /* клітинка має жорсткий розмір, картинка лежить усередині й не може її розтягнути */
 .cell{position:relative;height:calc(var(--w)*.1465);overflow:hidden}
 .cell img{position:absolute;left:50%;top:50%;width:calc(var(--w)*.13);height:calc(var(--w)*.13);max-width:none;margin:calc(var(--w)*-.065) 0 0 calc(var(--w)*-.065);object-fit:contain}
 .won .cell{opacity:.32;transition:opacity .25s}.won .cell.hit{opacity:1}
 .hit img{animation:hit .42s ease-in-out infinite alternate}@keyframes hit{from{transform:scale(.96)}to{transform:scale(1.08)}}
-#line{position:absolute;left:16.6%;right:16.9%;top:45.9%;height:16.4%;border-block:2px solid #ffcb4566;pointer-events:none}
-#line.on{border-color:#fff2a8;box-shadow:0 0 18px #ffcb45aa,inset 0 0 18px #ffcb4555}
+#lines{position:absolute;left:16.3%;top:29.5%;width:67.1%;height:49.2%;overflow:visible;pointer-events:none}
+#lines path{fill:none;stroke:#ffe9a0;stroke-opacity:.55;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;animation:lnin .35s ease-out both}
+#lines path.dot{stroke-opacity:.95;stroke-width:9;filter:drop-shadow(0 0 4px #ffcb45)}@keyframes lnin{from{opacity:0}to{opacity:1}}
+.cell.hit::after{content:"";position:absolute;inset:5% 6%;border:2px solid #ffe08a;border-radius:16px;box-shadow:0 0 14px #ffcb45cc,inset 0 0 16px #ffcb4577;animation:frm .7s ease-in-out infinite alternate;pointer-events:none}@keyframes frm{from{opacity:.55}to{opacity:1}}
 .tense{box-shadow:inset 0 0 30px 6px #ffcb45}
-.coin{position:absolute;left:50%;top:58%;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6b8,#f5b81f 55%,#a86205);border:2px solid #7a4303;animation:fly 1.5s cubic-bezier(.2,.6,.5,1) both}
-@keyframes fly{0%{transform:translate(0,0) scale(.4);opacity:0}8%{opacity:1}45%{transform:translate(calc(var(--x)*.6),var(--y)) rotateY(540deg)}100%{transform:translate(var(--x),46vh) rotateY(1260deg);opacity:.9}}
+.coin{position:absolute;left:50%;top:72%;z-index:5;pointer-events:none;perspective:320px;will-change:transform,opacity;opacity:0}
+.coin .cf{position:absolute;inset:0;transform-style:preserve-3d;display:block}
+.coin .cf svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.coin .cf svg:nth-child(1){transform:translateZ(-2.5px);filter:brightness(.78)}
+.coin .cf svg:nth-child(2){transform:translateZ(-1.2px);filter:brightness(.9)}
+.coin .cf svg:nth-child(3){filter:drop-shadow(0 2px 3px #0008)}
+.coin.sp{width:14px;height:14px;margin:-7px 0 0 -7px;background:radial-gradient(circle,#fff 0,#ffe27a 35%,#ffcb4500 70%);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
 #bigwin{position:absolute;inset:21% 0 auto;text-align:center;pointer-events:none;opacity:0;transform:scale(.5)}
 #bigwin.on{opacity:1;transform:none;transition:transform .45s cubic-bezier(.2,1.6,.4,1),opacity .2s}
-#bigwin span,#bigwin b{display:block;color:#ffe071;-webkit-text-stroke:calc(var(--w)*.012) #5a1202;paint-order:stroke fill;text-shadow:0 5px 18px #000}
-#bigwin span{font-size:calc(var(--w)*.075);line-height:1.1}#bigwin b{font-size:calc(var(--w)*.15);line-height:1;color:#fff6c8}
+#bigwin span,#bigwin b{display:block;position:relative;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:800;-webkit-text-stroke:0;text-shadow:0 2px calc(var(--w)*.02) #000c,0 0 calc(var(--w)*.04) #000a}
+#bigwin span{color:#fff;text-transform:uppercase;letter-spacing:.12em}
+#bigwin b{color:#fff1c2;font-variant-numeric:tabular-nums;text-shadow:0 2px calc(var(--w)*.02) #000c,0 0 calc(var(--w)*.045) #ffc65a66}
+#bigwin.on::before{content:"";position:absolute;left:50%;top:50%;width:calc(var(--w)*1.15);aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(#ffe27a40 0 7deg,#0000 7deg 24deg);-webkit-mask:radial-gradient(circle,#000 8%,#0000 66%);mask:radial-gradient(circle,#000 8%,#0000 66%);animation:rays 14s linear infinite}@keyframes rays{to{rotate:360deg}}
+#bigwin span{font-size:calc(var(--w)*.05);line-height:1.2}#bigwin b{font-size:calc(var(--w)*.15);line-height:1.02;letter-spacing:.01em}
 </style>
-<a href="../" style="position:fixed;top:8px;left:8px;z-index:5;display:grid;place-items:center;min-height:36px;padding:0 12px;border-radius:10px;background:#0a1c50;color:#ffe9bd;text-decoration:none;font-size:15px" aria-label="Назад до лобі">← Лобі</a>
+<a class="dk ic" id="back" href="../" aria-label="Назад в лобби" title="Лобби"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+<nav id="dock"><button class="dk ic" id="info" aria-label="Выплаты и информация" title="Выплаты и информация"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button><button class="dk ic" id="snd" aria-pressed="true" aria-label="Звук" title="Звук"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9ZM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="off" d="M3 3l18 18"/></svg></button></nav>
 <main id="app">
-<header><h1>Долина Скарабея</h1><button class="ic" id="mus" aria-pressed="true" aria-label="Музика" title="Музика"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13M9 9l11-2"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="off" d="M3 3l18 18"/></svg></button><button class="ic" id="snd" aria-pressed="true" aria-label="Звуки" title="Звуки"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9ZM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="off" d="M3 3l18 18"/></svg></button><button id="info">Виплати</button></header>
-<div id="stage"><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div><div id="line"></div><img src="frame.webp" alt=""><div id="bigwin"><span></span><b></b></div></div>
+<header><h1>Долина Скарабея</h1></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="cg" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fff6b8"/><stop offset=".5" stop-color="#f5b81f"/><stop offset="1" stop-color="#a86205"/></radialGradient><symbol id="cn" viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="url(#cg)" stroke="#7a4303" stroke-width="1.6"/><circle cx="20" cy="20" r="15" fill="none" stroke="#fff0a0" stroke-opacity=".75" stroke-width="1.1"/><circle cx="20" cy="20" r="13.6" fill="none" stroke="#a86205" stroke-opacity=".7" stroke-width=".8"/><g fill="none" stroke="#8a4f06" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="20" cy="14" rx="3.6" ry="4.4"/><path d="M20 18.4V30M15 22.5h10"/></g><path d="M8 14a13 13 0 0 1 9-7" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/></symbol></defs></svg>
+<div id="stage"><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div><div class="reel"><div class="strip"></div></div><svg id="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg><img src="frame.webp" alt=""><div id="bigwin"><span></span><b></b></div></div>
 <style>
-#msg{margin:0 0 16px;min-height:1.3em;font-size:clamp(19px,3.4vw,27px);line-height:1.2;text-align:center;color:#fff3cf;text-shadow:0 2px 8px #000}
-#panel{width:min(100%,680px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;background:var(--navy);border-radius:20px;padding:10px 16px;box-shadow:inset 0 2px 0 #4d77d6,0 6px 0 var(--deep)}
-#panel small{display:block;font-size:14px;font-weight:400;color:#c9d6ff}#coins{font-size:clamp(24px,5vw,32px);line-height:1.1;color:var(--gold);font-variant-numeric:tabular-nums}
-#spin{width:clamp(92px,20vw,116px);aspect-ratio:1;margin-block:-22px;border-radius:50%;font-size:clamp(18px,4vw,22px);color:#fff;background:radial-gradient(circle at 40% 28%,#ff6a72,var(--ruby) 55%,#6d0318);box-shadow:0 0 0 6px #f0ae22,0 0 0 9px #7a4303,0 9px 12px 6px #0007}
-#spin:active:not(:disabled){transform:translateY(3px)}
-.bet{text-align:center}.bet div{display:flex;justify-content:center;align-items:center;gap:6px}.bet b{width:2.2em;font-size:22px}
-.bet button{width:44px;border-radius:50%;background:#2450b4;font-size:24px;line-height:1}
+#msg{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:fit-content;max-width:94vw;height:clamp(30px,6.4vw,38px);margin:0 auto 6px;padding:0 18px;border-radius:999px;white-space:nowrap;overflow:hidden;font:600 clamp(11px,2.7vw,16px)/1 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#fff;background:#0000004d;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);text-shadow:0 1px 4px #000a}
+#msg b{margin:0 .15em;font-size:1.35em;font-weight:800;letter-spacing:.02em;color:#fff1c2;font-variant-numeric:tabular-nums;text-shadow:0 0 10px #ffc65a66,0 1px 4px #000a}
+#msg small{font-size:.78em;font-weight:500;letter-spacing:.06em;opacity:.7}
+#panel{width:min(100%,680px);display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 16px;text-shadow:0 2px 8px #000,0 0 3px #000}
+#ctrl{display:flex;align-items:center;justify-content:center;gap:clamp(16px,6vw,36px)}
+#stats{width:100%;display:flex;justify-content:space-between;font-size:13px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:#fff3cf}
+#stats b{margin-left:6px;font-size:18px;font-weight:700;letter-spacing:0;color:#fff;font-variant-numeric:tabular-nums}
+#spin{display:grid;place-items:center;width:clamp(84px,20vw,104px);aspect-ratio:1;padding:0;border-radius:50%;font-size:clamp(16px,3.6vw,19px);color:var(--sand);background:#00000059;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:2px solid #fff3cfe6;box-shadow:0 0 12px #0008,inset 0 0 12px #fff3cf26}
+#spin svg{width:50%;height:50%;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 3px #000a)}
+#auto,#betbtn{width:clamp(54px,13vw,62px);min-height:0;aspect-ratio:1;padding:0;display:grid;place-content:center;place-items:center;text-align:center;border-radius:50%;background:#00000059;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:1.5px solid #fff3cfd9;color:#fff;font-size:13px;line-height:1.1;text-shadow:none;box-shadow:0 0 8px #0008}
+#betbtn small{font-size:10px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:#fff3cf}#betbtn b{font-size:19px}
+#betbtn:disabled,#auto:disabled{opacity:.5}
+:is(#adlg,#bdlg) .opts{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0 6px}:is(#adlg,#bdlg) .opts button{margin:0;width:60px;height:60px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:20px}#bdlg .opts button.cur{background:#ffffff40;box-shadow:0 0 14px #fff3cf66}
+#spin{transition:transform .08s,box-shadow .2s,background .2s;box-shadow:0 6px 12px #0008,inset 0 0 12px #fff3cf26}
+@media (hover:hover){#spin:hover:not(:disabled){background:#0000006e;box-shadow:0 6px 12px #0008,0 0 16px #ffe9bd66,inset 0 0 14px #fff3cf40}}
+#spin:active:not(:disabled){transform:translateY(3px) scale(.97);box-shadow:0 2px 6px #0008,inset 0 4px 10px #0008}
+#spin:disabled{opacity:.6}
 .note{margin:6px 0 0;font-size:14px;font-weight:400;text-align:center;color:#fff3cf;text-shadow:0 1px 4px #000}
 </style>
-<p id="msg" role="status">Зберіть три однакові символи на лінії</p>
-<div id="panel"><div><small>Монети</small><div id="coins">1000</div></div><button id="spin">Крутити</button><div class="bet"><small>Ставка</small><div><button id="less" aria-label="Зменшити ставку">−</button><b id="bet">10</b><button id="more" aria-label="Збільшити ставку">+</button></div></div></div>
-<p class="note">Монети віртуальні: їх не можна купити або вивести.</p>
+<p id="msg" role="status">Соберите три одинаковых символа</p>
+<div id="panel"><div id="ctrl"><button id="auto" aria-label="Автоспин">Авто</button><button id="spin">Крутить</button><button id="betbtn" aria-label="Изменить ставку"><small>Ставка</small><b id="bet">10</b></button></div><div id="stats"><div>Баланс <b id="coins">1000</b></div><div>Ставка <b id="bet2">10</b></div></div></div>
 </main>
 <style>
-dialog{width:min(92vw,520px);max-height:88dvh;overflow:auto;border:0;border-radius:20px;padding:22px;background:var(--navy);color:var(--sand);font-weight:400}dialog::backdrop{background:#050f30cc}
-dialog h2{margin:0 0 10px;font-size:28px;line-height:1.1}
+dialog{width:min(92vw,520px);max-height:88dvh;overflow:auto;border:1.5px solid #fff3cf80;border-radius:22px;padding:22px;background:#1c0e08c7;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff3cf;font-weight:400;box-shadow:0 20px 50px #000a}dialog::backdrop{background:#0a0402a0;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+dialog h2{margin:0 36px 10px 0;font-size:28px;line-height:1.1;color:#fff3cf;text-shadow:0 2px 0 #6b2c05,0 4px 14px #0008}
+dialog .x{position:absolute;top:12px;right:12px;width:36px;height:36px;margin:0;padding:0;border-radius:50%;display:grid;place-items:center}dialog .x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .pay{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:4px 14px;margin-bottom:14px}.pay img{width:52px;height:52px;object-fit:contain}.pay b{font-size:24px;color:var(--gold)}
-dialog p{margin:0 0 12px}dialog button{background:#2450b4;border-radius:10px;padding:0 16px;margin:0 8px 8px 0;font-weight:700}#close{background:var(--ruby)}
+dialog p{margin:0 0 12px}dialog button{background:#00000059;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:1.5px solid #fff3cfd9;color:#fff;border-radius:22px;min-height:0;height:44px;padding:0 18px;margin:0 8px 8px 0;font-weight:700;box-shadow:0 0 8px #0008}
 </style>
-<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">Виплати</h2><div class="pay" id="pay"></div>
-<p>Рахується лише середня лінія. Виграш - це ставка, помножена на число в таблиці.</p>
-<p>У середньому гра повертає 96,35% ставок, решта 3,65% - перевага казино.</p>
-<p id="sim">Перевірте самі: зіграйте 1 000 000 спінів за мить.</p><button id="run">Перевірити</button><button id="close">Закрити</button></dialog>
+<dialog id="bdlg" aria-labelledby="bt"><h2 id="bt">Ставка</h2><div class="opts" id="bopts"></div><button class="x" id="bclose" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></dialog>
+<dialog id="adlg" aria-labelledby="at"><h2 id="at">Автоспин</h2><p>Сколько спинов прокрутить подряд?</p><div class="opts"><button data-n="10">10</button><button data-n="25">25</button><button data-n="50">50</button><button data-n="100">100</button></div><button class="x" id="aclose" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></dialog>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">Выплаты</h2><div class="pay" id="pay"></div>
+<p>Играют 5 линий: три горизонтальные и две диагонали. Ставка на каждую линию — пятая часть вашей ставки, выигрыши всех линий складываются. Числа в таблице — множитель ставки на линию.</p>
+<p><b>Все 9 клеток со скарабеями — ×1000</b> общей ставки.</p>
+<button class="x" id="close" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></dialog>
 <script>
 {
 // Щоб замінити символ, поклади нову картинку й зміни src. n - скільки позицій із 20.
 const SYM=[
- {name:'Скарабей',src:'scarab.webp',n:2,pay:100},
+ {name:'Скарабей',src:'scarab.webp',n:2,pay:50},
  {name:'Анх',src:'ankh.webp',n:3,pay:30},
- {name:'Око Гора',src:'eye.webp',n:4,pay:15},
- {name:'Піраміда',src:'pyramid.webp',n:5,pay:10},
+ {name:'Глаз Гора',src:'eye.webp',n:4,pay:15},
+ {name:'Пирамида',src:'pyramid.webp',n:5,pay:10},
  {name:'Туз',src:'ace.webp',n:6,pay:5}];
 const TWO=4,ONE=1,BETS=[10,20,50,100],START=1000;
+// 5 линий: ряды и две диагонали (номер ряда на каждом барабане). Ставка на линию = ставка / 5
+const LINES=[[0,0,0],[1,1,1],[2,2,2],[0,1,2],[2,1,0]],NL=LINES.length;
+// всё поле из скарабеев: ×1000 общей ставки, выпадает примерно раз на 20000 спинов
+const FIELD=1000,FIELD_LIM=214748;
 const REEL=SYM.flatMap((s,i)=>Array(s.n).fill(i));
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Чесне випадкове число 0..19 без перекосу
@@ -84,16 +116,30 @@ const LIM=2**32-2**32%20;
 const rnd=()=>{let v;do{if(at===4096){crypto.getRandomValues(buf);at=0}v=buf[at++]}while(v>=LIM);return REEL[v%20]};
 const mult=([a,b,c])=>{if(a===b&&b===c)return SYM[a].pay;const k=(a===0)+(b===0)+(c===0);return k===2?TWO:k===1?ONE:0};
 
-let st={coins:START,bet:10,mus:true,snd:true},busy=false,rolls=[];
+const f1=new Uint32Array(1);
+const isField=()=>{crypto.getRandomValues(f1);return f1[0]<FIELD_LIM};
+function evalGrid(cols,bet){
+ if(cols.every(c=>c.every(x=>x===0)))return{win:bet*FIELD,full:true,hits:[]};
+ const hits=[];let sum=0;
+ for(const L of LINES){const sy=L.map((row,r)=>cols[r][row]),m=mult(sy);if(m){sum+=m;hits.push({L,sy,m})}}
+ return{win:bet/NL*sum,full:false,hits}
+}
+const winMsg=(w,i)=>`Выигрыш <b>${fmt(w)}</b>${i?` <small>${i}</small>`:''}`;
+const drawLines=ls=>{const X=[-5,15,50,85,105];$('lines').innerHTML=ls.map(L=>{const Y=L.map(row=>(row*2+1)/6*100),y=[Y[0],...Y,Y[2]];
+ return`<path d="M${X.map((x,i)=>x+' '+y[i]).join(' L')}"/><path class="dot" d="M-5 ${Y[0]}h0M105 ${Y[2]}h0"/>`}).join('')};
+
+let st={coins:START,bet:10,mus:true,snd:true},busy=false,rolls=[],auto=0,autoId=0,autoT=0,lastM=0;
 const KEY='scarab-valley';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
-const fmt=n=>n.toLocaleString('uk-UA');
+const fmt=n=>n.toLocaleString('ru-RU');
 const strips=[...document.querySelectorAll('.strip')];
 const cell=(i,blur)=>`<div class="cell"><img src="${blur?SYM[i].src.replace('.','-blur.'):SYM[i].src}" alt="${SYM[i].name}"></div>`;
 let grid=[[3,0,4],[4,2,1],[1,3,2]];
-const show=()=>{$('coins').textContent=fmt(st.coins);$('bet').textContent=st.bet;
- $('spin').textContent=busy?'Стоп':st.coins<st.bet?'+1000':'Крутити';
- $('less').disabled=busy||st.bet===BETS[0];$('more').disabled=busy||st.bet===BETS.at(-1)};
+const show=()=>{$('coins').textContent=fmt(st.coins);$('bet').textContent=$('bet2').textContent=st.bet;
+ $('spin').innerHTML=busy?'Стоп':st.coins<st.bet?'+1000':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v5h-5"/></svg>';$('spin').setAttribute('aria-label',busy?'Стоп':st.coins<st.bet?'Добавить 1000 монет':'Крутить');
+ showAuto()};
+function showAuto(){$('auto').textContent=auto?'Авто '+auto:'Авто';$('auto').disabled=busy&&!auto;
+ $('betbtn').disabled=busy||!!auto}
 const rest=r=>{strips[r].innerHTML=grid[r].map(i=>cell(i)).join('')};
 
 // --- Звук: файли mp3 поруч зі сторінкою
@@ -111,7 +157,10 @@ const play=(n,v=1,o={})=>{if(!ac||!snd[n])return;const s=ac.createBufferSource()
  if(o.loop){s.loop=true;[s.loopStart,s.loopEnd]=o.loop}
  s.start(0,o.loop?o.loop[0]:0);return{stop(t=.06){const c=ac.currentTime;g.gain.setValueAtTime(g.gain.value,c);g.gain.linearRampToValueAtTime(0,c+t);s.stop(c+t+.02)}}};
 const duck=t=>{if(!mu||!st.mus)return;const c=ac.currentTime,g=mu.gain;g.cancelScheduledValues(c);g.setTargetAtTime(.07,c,.08);g.setTargetAtTime(.32,c+t,.6)};
-document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAuto();if(ac)document.hidden?ac.suspend():ac.resume();if(!document.hidden&&busy)finishAll()});
+addEventListener('resize',()=>{if(busy)finishAll()});
+// завершуємо лише барабани, що ще крутяться: finish() на вже скасованій анімації воскрешає зсув
+function finishAll(){rolls.forEach(a=>{if(a.playState==='running')a.finish()})}
 
 // --- Барабан: відтяжка, рівний хід, зупинка з відскоком
 const roll=(r,next,tense)=>{
@@ -126,46 +175,84 @@ const roll=(r,next,tense)=>{
  rolls.push(a);
  return a.finished.catch(()=>{}).then(()=>{clearTimeout(thud);a.cancel();rest(r);s.parentNode.classList.remove('tense');if(!hit)play('stop'+(r+1),.9)});
 };
-const coins=k=>{if(calm)return;for(let i=0;i<k;i++){const c=document.createElement('i');c.className='coin';c.style.cssText=`--x:${(Math.random()-.5)*640}px;--y:${-90-Math.random()*260}px;animation-delay:${Math.random()*k*.022}s`;$('stage').append(c);setTimeout(()=>c.remove(),1700+k*22)}};
+const coins=k=>{if(calm)return;const r=Math.random,L='<svg><use href="#cn"/></svg>';
+ for(let i=0;i<k;i++){
+  const c=document.createElement('i');c.className='coin';const z=16+r()*r()*26+(r()<.12?10:0);
+  c.style.cssText=`width:${z}px;height:${z}px;margin:${-z/2}px 0 0 ${-z/2+(r()-.5)*90}px`;c.innerHTML='<b class="cf">'+L+L+L+'</b>';
+  const T=1.5+r()*1.1,vy=420+r()*520,vx=(r()-.5)*(k>40?1250:820),G=vy/(.3*T),sc=.8+r()*.4,dl=r()*Math.min(.9,k*.012)*1000;
+  const kf=Array.from({length:15},(_,j)=>{const t=j/14,ts=t*T;return{transform:`translate(${vx*t}px,${-vy*ts+.5*G*ts*ts}px) scale(${sc*(1-.25*t)})`,opacity:t<.05?t*20:t>.85?(1-t)/.15:1,offset:t}});
+  const o={duration:T*1e3,delay:dl,fill:'both',easing:'linear'};
+  $('stage').append(c);
+  c.animate(kf,o).finished.then(()=>c.remove(),()=>{});
+  c.firstChild.animate([{transform:`rotateZ(${(r()-.5)*50}deg) rotateY(0)`},{transform:`rotateZ(${(r()-.5)*50}deg) rotateY(${(r()<.5?-1:1)*(540+r()*900)}deg)`}],{duration:T*1e3,delay:dl,fill:'both',easing:'linear'});
+ }
+ if(k>=40)for(let i=0;i<18;i++){const e=document.createElement('i');e.className='coin sp';$('stage').append(e);
+  const a=r()*Math.PI*2,d=110+r()*190,dl=r()*350;e.animate([{transform:'translate(0,0) scale(.2) rotate(0)',opacity:0},{transform:`translate(${Math.cos(a)*d*.6}px,${Math.sin(a)*d*.6-60}px) scale(1.5) rotate(90deg)`,opacity:1,offset:.35},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d-90}px) scale(.1) rotate(180deg)`,opacity:0}],{duration:900+r()*500,delay:dl,fill:'both',easing:'ease-out'}).finished.then(()=>e.remove(),()=>{})}
+};
 let turn=0;
 const count=(from,to,ms,put,id)=>{const t0=performance.now();const f=t=>{if(id!==turn)return;const p=Math.min(1,Math.max(0,(t-t0)/ms));put(Math.round(from+(to-from)*p));if(p<1)requestAnimationFrame(f)};calm?put(to):requestAnimationFrame(f)};
-const calmDown=()=>{$('line').className='';$('bigwin').className='';document.querySelectorAll('.won').forEach(e=>e.classList.remove('won'));document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'))};
+const calmDown=()=>{document.querySelectorAll('.coin').forEach(c=>c.remove());$('lines').innerHTML='';$('bigwin').className='';document.querySelectorAll('.won').forEach(e=>e.classList.remove('won'));document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'))};
 
+let lockUntil=0,stopped=false,t0=0,fxWin;
 async function spin(){
  if($('dlg').open)return;wake();
- if(busy){rolls.forEach(a=>a.finish());return}
- const id=++turn;calmDown();
- if(st.coins<st.bet){st.coins+=1000;save();play('back',.8);$('msg').textContent='Додано 1000 безкоштовних монет';return show()}
- busy=true;rolls=[];const bet=st.bet,line=[rnd(),rnd(),rnd()],m=mult(line),win=bet*m;
- // результат відомий і збережений ще до анімації
- st.coins+=win-bet;save();const total=st.coins;st.coins=total-win;
- show();$('msg').textContent='Щасти!';play('start',.6);const whir=play('reel',.5,{loop:[.1,1.3]});
- const tense=!calm&&line[0]===line[1]&&line[0]<4;let ten;
- const R=line.map((x,r)=>roll(r,[rnd(),x,rnd()],r===2&&tense));
+ const now=performance.now();
+ if(busy){if(!stopped&&now-t0>200){stopped=true;finishAll()}return}
+ if(now<lockUntil)return;
+ const id=++turn;calmDown();fxWin?.stop(.1);
+ if(st.coins<st.bet){st.coins+=1000;save();play('back',.8);$('msg').textContent='Добавлено 1000 бесплатных монет';return show()}
+ busy=true;stopped=false;t0=now;rolls=[];const bet=st.bet,cols=isField()?[[0,0,0],[0,0,0],[0,0,0]]:[0,1,2].map(()=>[rnd(),rnd(),rnd()]),ev=evalGrid(cols,bet),win=ev.win,x=win/bet;
+ // результат известен и сохранён ещё до анимации
+ lastM=x;st.coins+=win-bet;save();const total=st.coins;st.coins=total-win;
+ show();$('msg').textContent='Удачи!';play('start',.6);const whir=play('reel',.5,{loop:[.1,1.3]});
+ const tense=!calm&&LINES.some(L=>{const a=cols[0][L[0]];return a===cols[1][L[1]]&&a<4});let ten;
+ const R=cols.map((c,r)=>roll(r,c,r===2&&tense));
  R[1].then(()=>{if(tense&&rolls[2]?.playState==='running'){strips[2].parentNode.classList.add('tense');ten=play('tension',.7)}});
  await Promise.all(R);whir?.stop();ten?.stop(.12);
- st.coins=total;busy=false;show();
- if(!m){$('msg').textContent=total<bet?'Монети закінчилися. Візьміть 1000 безкоштовно':'Цього разу без виграшу';return}
- const three=line[0]===line[1]&&line[1]===line[2];
- strips.forEach((s,r)=>{s.parentNode.classList.add('won');if(three||line[r]===0)s.children[1].classList.add('hit')});$('line').className='on';
- if(m===1){$('msg').textContent=`Скарабей повертає ставку: ${fmt(win)}`;play('back',.5);return}
- const top=m>=30,big=m>=10,ms=top?4200:big?2400:900;
- play(top?'jackpot':big?'big':'win',.95);duck(top?6:big?4.5:2.5);coins(top?90:big?45:12);
+ st.coins=total;busy=false;lockUntil=performance.now()+150;show();
+ if(!win){$('msg').textContent=total<bet?'Монеты закончились. Возьмите 1000':'В этот раз без выигрыша';return}
+ strips.forEach(s=>s.parentNode.classList.add('won'));
+ if(ev.full)strips.forEach(s=>[...s.children].forEach(c=>c.classList.add('hit')));
+ else for(const h of ev.hits){const three=h.sy[0]===h.sy[1]&&h.sy[1]===h.sy[2];h.L.forEach((row,r)=>{if(three||h.sy[r]===0)strips[r].children[row].classList.add('hit')})}
+ drawLines(ev.full?LINES:ev.hits.filter(h=>h.m>=TWO).map(h=>h.L));
+ const n=ev.hits.length,info=ev.full?`×${FIELD}`:n>1?`линий: ${n}`:'';
+ if(x<=1){$('msg').innerHTML=winMsg(win,info);play('back',.5);return}
+ const top=ev.full||x>=30,big=x>=10,ms=top?4200:big?2400:900;
+ fxWin=play(top?'jackpot':big?'big':'win',.95);duck(top?6:big?4.5:2.5);coins(top?90:big?45:12);
  count(total-win,total,ms,v=>{$('coins').textContent=fmt(v)},id);
- if(big){$('bigwin').className='on';$('bigwin').firstChild.textContent=top?'Скарб фараона':'Великий виграш';count(0,win,ms,v=>{$('bigwin').lastChild.textContent=fmt(v)},id);
+ if(big){$('bigwin').className='on';$('bigwin').firstChild.textContent=ev.full?'Поле скарабеев':top?'Сокровище фараона':'Большой выигрыш';count(0,win,ms,v=>{$('bigwin').lastChild.textContent=fmt(v)},id);
   setTimeout(()=>{if(id===turn)$('bigwin').className=''},ms+2200)}
- $('msg').textContent=`Виграш ${fmt(win)} (×${m})`;
+ $('msg').innerHTML=winMsg(win,info);
 }
-const step=d=>{if(busy)return;turn++;wake();play('click',.7);st.bet=BETS[Math.max(0,Math.min(BETS.length-1,BETS.indexOf(st.bet)+d))];save();show()};
-$('spin').onclick=spin;$('less').onclick=()=>step(-1);$('more').onclick=()=>step(1);
-addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&!e.target.closest('button,dialog')){e.preventDefault();spin()}});
-const tog=()=>{for(const k of['mus','snd'])$(k).setAttribute('aria-pressed',st[k])};
-$('snd').onclick=()=>{st.snd=!st.snd;wake();if(fx)fx.gain.value=+st.snd;play('click',.7);tog();save()};
-$('mus').onclick=()=>{st.mus=!st.mus;wake();if(mu){mu.gain.cancelScheduledValues(0);mu.gain.value=st.mus?.32:0}tog();save()};
-$('info').onclick=()=>{wake();play('click',.7);$('dlg').showModal()};$('close').onclick=()=>$('dlg').close();
-$('pay').innerHTML=SYM.map(s=>`<img src="${s.src}" alt=""><span>${s.name}, три однакові</span><b>×${s.pay}</b>`).join('')+`<img src="scarab.webp" alt=""><span>Два скарабеї</span><b>×${TWO}</b><img src="scarab.webp" alt=""><span>Один скарабей</span><b>×${ONE}</b>`;
-$('run').onclick=()=>{let t=0,h=0;const N=1e6;for(let i=0;i<N;i++){const m=mult([rnd(),rnd(),rnd()]);t+=m;h+=m>0}
- const p=x=>(x*100/N).toFixed(2).replace('.',',');$('sim').textContent=`Повернення: ${p(t)}%. Виплата була у ${p(h)}% спінів.`};
+function stopAuto(){auto=0;autoId++;clearTimeout(autoT);showAuto()}
+function startAuto(n){auto=n;const id=++autoId;showAuto();autoStep(id)}
+async function autoStep(id){
+ if(id!==autoId)return;
+ if(!auto||busy||$('dlg').open||$('adlg').open||document.hidden||st.coins<st.bet){stopAuto();return}
+ const t=turn;await spin();
+ if(id!==autoId)return;
+ if(turn===t){stopAuto();return}
+ if(--auto<=0||lastM>=10||st.coins<st.bet){stopAuto();return}
+ showAuto();autoT=setTimeout(()=>autoStep(id),lastM>1?1400:lastM===1?900:650)
+}
+const onSpin=()=>{if(auto)stopAuto();spin()};
+// після кліку мишею чи тапу знімаємо фокус з кнопки (з клавіатури detail===0, там фокус лишається)
+document.addEventListener('click',e=>{const b=e.target.closest('button,a.dk');if(b&&e.detail>0)b.blur()});
+$('spin').onclick=onSpin;
+$('auto').onclick=()=>{wake();play('click',.7);if(auto){stopAuto();return}if(busy)return;$('adlg').showModal()};
+$('aclose').onclick=()=>$('adlg').close();
+document.querySelectorAll('#adlg [data-n]').forEach(b=>b.onclick=()=>{$('adlg').close();startAuto(+b.dataset.n)});
+$('bopts').innerHTML=BETS.map(b=>`<button data-b="${b}">${b}</button>`).join('');
+$('betbtn').onclick=()=>{if(busy||auto)return;wake();play('click',.7);[...$('bopts').children].forEach(c=>c.classList.toggle('cur',+c.dataset.b===st.bet));$('bdlg').showModal()};
+$('bopts').onclick=e=>{const b=e.target.closest('[data-b]');if(!b||busy||auto)return;turn++;st.bet=+b.dataset.b;play('click',.7);save();show();$('bdlg').close()};
+$('bclose').onclick=()=>$('bdlg').close();
+// клік по затемненню поза вікном закриває його
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}));
+addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&!e.target.closest('button,dialog')){e.preventDefault();onSpin()}});
+const tog=()=>$('snd').setAttribute('aria-pressed',st.snd||st.mus);
+$('snd').onclick=()=>{const on=!(st.snd||st.mus);st.snd=st.mus=on;wake();if(fx)fx.gain.value=+on;if(mu){mu.gain.cancelScheduledValues(0);mu.gain.value=on?.32:0}play('click',.7);tog();save()};
+$('info').onclick=()=>{stopAuto();wake();play('click',.7);$('dlg').showModal()};$('close').onclick=()=>$('dlg').close();
+$('pay').innerHTML=SYM.map(s=>`<img src="${s.src}" alt=""><span>${s.name}, три одинаковых</span><b>×${s.pay}</b>`).join('')+`<img src="scarab.webp" alt=""><span>Два скарабея</span><b>×${TWO}</b><img src="scarab.webp" alt=""><span>Один скарабей</span><b>×${ONE}</b><img src="scarab.webp" alt=""><span>Всё поле из скарабеев (от общей ставки)</span><b>×${FIELD}</b>`;
 
 const start=d=>{if(!d||!d.coins&&d.coins!==0)try{d=JSON.parse(localStorage.getItem(KEY))}catch{}
  if(d&&Number.isSafeInteger(d.coins)&&d.coins>=0&&BETS.includes(d.bet))st={coins:d.coins,bet:d.bet,mus:d.mus!==false,snd:d.snd!==false};

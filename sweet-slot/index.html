@@ -1,6 +1,6 @@
 <!DOCTYPE html>
-<html lang="uk"><head><meta charset="utf-8">
-<title>Солодка лавина</title>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Сладкая лавина</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2a0f4a">
 <style>
@@ -54,28 +54,27 @@ dialog button{padding:0 18px;border-radius:12px;background:var(--pink);font-weig
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <main id="app">
-<header><a href="../" aria-label="Назад до лобі">← Лобі</a><h1>Солодка лавина</h1>
-<button id="snd" aria-pressed="true" aria-label="Звуки" title="Звуки">♪</button><button id="info">Виплати</button></header>
+<header><a href="../" aria-label="Назад в лобби">← Лобби</a><h1>Сладкая лавина</h1>
+<button id="snd" aria-pressed="true" aria-label="Звуки" title="Звуки">♪</button><button id="info">Выплаты</button></header>
 <div id="bar"><span id="fsl"></span><span id="fsm"></span></div>
-<div id="stage"><div id="grid" aria-label="Ігрове поле"></div><div id="ov"><div id="ovt"></div></div></div>
-<p id="msg" role="status">Зберіть 8 однакових символів будь-де на полі</p>
-<div id="panel"><div><small>Монети</small><div id="coins">1000</div></div><button id="spin">Крутити</button>
-<div class="bet"><small>Ставка</small><div><button id="less" aria-label="Зменшити ставку">−</button><b id="bet">10</b><button id="plus" aria-label="Збільшити ставку">+</button></div></div></div>
-<button id="more">Отримати 1000 віртуальних монет</button>
-<p class="note">Монети віртуальні: їх не можна купити, вивести чи обміняти.</p>
+<div id="stage"><div id="grid" aria-label="Игровое поле"></div><div id="ov"><div id="ovt"></div></div></div>
+<p id="msg" role="status">Соберите 8 одинаковых символов где угодно на поле</p>
+<div id="panel"><div><small>Монеты</small><div id="coins">1000</div></div><button id="spin">Крутить</button>
+<div class="bet"><small>Ставка</small><div><button id="less" aria-label="Уменьшить ставку">−</button><b id="bet">10</b><button id="plus" aria-label="Увеличить ставку">+</button></div></div></div>
+<button id="more">Получить 1000 монет</button>
 </main>
-<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">Правила й виплати</h2><div class="pay" id="pay"></div>
-<p>Виграш дають 8 і більше однакових символів будь-де на полі. Виграшні символи зникають, нові падають зверху, і це повторюється, поки є комбінації. Виплата дається за кожен крок.</p>
-<p>Льодяник: 4 і більше на полі дають виплату й 10 безкоштовних обертів. У безкоштовних обертах множник починається з ×1 і росте на +1 після кожного виграшного кроку, а 3 льодяники додають ще 5 обертів.</p>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">Правила и выплаты</h2><div class="pay" id="pay"></div>
+<p>Выигрыш дают 8 и более одинаковых символов где угодно на поле. Выигрышные символы исчезают, новые падают сверху, и это повторяется, пока есть комбинации. Выплата начисляется за каждый шаг.</p>
+<p>Леденец: 4 и более на поле дают выплату и 10 бесплатных вращений. В бесплатных вращениях множитель начинается с ×1 и растёт на +1 после каждого выигрышного шага, а 3 леденца добавляют ещё 5 вращений.</p>
 <p id="rtp"></p>
-<button id="close">Закрити</button></dialog>
+<button id="close">Закрыть</button></dialog>
 <script src="engine.js"></script>
 <script>
 const E=SweetEngine,$=id=>document.getElementById(id);
 const BETS=[10,20,50,100];
 let coins=1000,bi=0,busy=false,fast=false,snd=true;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fmt=n=>n.toLocaleString('uk-UA'),fx=t=>String(t/10).replace('.',',');
+const fmt=n=>n.toLocaleString('ru-RU'),fx=t=>String(t/10).replace('.',',');
 const sleep=ms=>new Promise(r=>setTimeout(r,reduce?Math.min(ms,60):fast?ms/5:ms));
 
 // --- Картинки символів (SVG, намальовано кодом)
@@ -128,7 +127,7 @@ const msg=t=>{$('msg').textContent=t};
 function ui(){
   $('coins').textContent=fmt(coins);$('bet').textContent=BETS[bi];
   $('less').disabled=busy||bi===0;$('plus').disabled=busy||bi===BETS.length-1;
-  $('spin').disabled=false;$('spin').textContent=busy?'Швидко':'Крутити';
+  $('spin').disabled=false;$('spin').textContent=busy?'Быстро':'Крутить';
   $('more').style.display=!busy&&coins<BETS[0]?'block':'none';
 }
 async function banner(t,sub,ms){
@@ -137,27 +136,27 @@ async function banner(t,sub,ms){
 }
 function bar(on,left,mult){
   $('bar').classList.toggle('on',on);
-  if(on){$('fsl').textContent='Безкоштовні оберти: '+left;$('fsm').textContent='Множник ×'+mult}
+  if(on){$('fsl').textContent='Бесплатные вращения: '+left;$('fsm').textContent='Множитель ×'+mult}
 }
 
 async function spin(){
   if(busy){fast=true;return}
   const bet=BETS[bi];
-  if(coins<bet){msg('Недостатньо монет для такої ставки');return}
+  if(coins<bet){msg('Недостаточно монет для такой ставки');return}
   busy=true;fast=false;coins-=bet;ui();
   const p=E.play();let total=0,left=0,mult=1,first=true;
   for(const r of p.rounds){
     if(r.free){
-      if(first){first=false;await banner('Безкоштовні оберти!',left+' обертів, множник росте',1600)}
+      if(first){first=false;await banner('Бесплатные вращения!',left+' вращений, множитель растёт',1600)}
       left--;bar(true,left,mult);
     }
     show(r.grid,()=>true);sfx.spin();await sleep(650);
     if(r.scatterX){
       const w=bet*r.scatterX/10;coins+=w;total+=w;ui();sfx.scatter();
-      msg(r.scatters+' льодяники: +'+fmt(w));await sleep(900);
+      msg('Леденцы ×'+r.scatters+': +'+fmt(w));await sleep(900);
     }
     if(!r.free&&r.fsAdd){left+=r.fsAdd}
-    else if(r.free&&r.fsAdd){left+=r.fsAdd;bar(true,left,mult);msg('+'+r.fsAdd+' безкоштовних обертів!');sfx.scatter();await sleep(900)}
+    else if(r.free&&r.fsAdd){left+=r.fsAdd;bar(true,left,mult);msg('+'+r.fsAdd+' бесплатных вращений!');sfx.scatter();await sleep(900)}
     let prev=r.grid;
     for(const st of r.steps){
       st.cells.forEach(i=>cells[i].classList.add('win'));
@@ -173,22 +172,22 @@ async function spin(){
     if(r.free)mult=r.mult;
   }
   bar(false);
-  if(total>=bet*10){sfx.big();await banner('Великий виграш!','+'+fmt(total)+' монет',1800)}
-  msg(total>0?'Підсумок: +'+fmt(total)+' монет':'Цього разу без виграшу, спробуйте ще');
+  if(total>=bet*10){sfx.big();await banner('Большой выигрыш!','+'+fmt(total)+' монет',1800)}
+  msg(total>0?'Итог: +'+fmt(total)+' монет':'В этот раз без выигрыша, попробуйте ещё');
   busy=false;fast=false;ui();
 }
 
 $('spin').onclick=()=>{ac&&ac.state==='suspended'&&ac.resume();spin()};
 $('less').onclick=()=>{if(!busy&&bi>0){bi--;ui()}};
 $('plus').onclick=()=>{if(!busy&&bi<BETS.length-1){bi++;ui()}};
-$('more').onclick=()=>{coins+=1000;ui();msg('Додано 1000 віртуальних монет')};
+$('more').onclick=()=>{coins+=1000;ui();msg('Добавлено 1000 монет')};
 $('snd').onclick=()=>{snd=!snd;$('snd').setAttribute('aria-pressed',snd)};
 
 // --- Виплати
 const h=['<span></span><span></span><span class="h">8–9</span><span class="h">10–11</span><span class="h">12+</span>'];
 $('pay').innerHTML=h.concat(E.PAYS.map((r,s)=>`<svg viewBox="0 0 100 100"><use href="#s${s}"/></svg><span>${E.NAMES[s]}</span>${r.map(x=>`<b>×${fx(x)}</b>`).join('')}`)).concat(
-`<svg viewBox="0 0 100 100"><use href="#s${E.SCATTER}"/></svg><span>Льодяник (4 / 5 / 6+)</span><b>×${fx(E.SCATTER_PAY[4])}</b><b>×${fx(E.SCATTER_PAY[5])}</b><b>×${fx(E.SCATTER_PAY[6])}</b>`).join('');
-$('rtp').textContent='Оцінка повернення (RTP) за симуляцією мільйонів спінів: 95–96%. Максимальний виграш за спін: ×'+(E.MAX_WIN/10)+'. Результат рахується до початку анімації й не залежить від неї.';
+`<svg viewBox="0 0 100 100"><use href="#s${E.SCATTER}"/></svg><span>Леденец (4 / 5 / 6+)</span><b>×${fx(E.SCATTER_PAY[4])}</b><b>×${fx(E.SCATTER_PAY[5])}</b><b>×${fx(E.SCATTER_PAY[6])}</b>`).join('');
+$('rtp').textContent='Максимальный выигрыш за спин: ×'+(E.MAX_WIN/10)+'. Результат считается до начала анимации и не зависит от неё.';
 $('info').onclick=()=>$('dlg').showModal();$('close').onclick=()=>$('dlg').close();
 ui();
 </script></body></html>
