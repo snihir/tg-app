@@ -10,7 +10,21 @@ body{margin:0;background:#3a1530 url(bg.webp) center/cover fixed;color:var(--san
 button{font:inherit;color:inherit;cursor:pointer;border:0;min-height:44px;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:3px solid #fff;outline-offset:3px}button:disabled{opacity:.5;cursor:default}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+#load{position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:24px;text-align:center;background:linear-gradient(#12062acc,#12062a99 45%,#12062af0),#12062a url(bg.webp) center/cover;transition:opacity .5s}
+#load.out{opacity:0;pointer-events:none}
+#load h2{margin:0;font:700 clamp(30px,9vw,46px)/1.1 Georgia,"Times New Roman",serif;color:#fff1c2;text-shadow:0 2px 14px #000,0 0 26px #ffb32055}
+#load img{width:min(42vw,190px);filter:drop-shadow(0 0 26px #ffcb4577) drop-shadow(0 10px 14px #000a)}
+#lwrap{width:min(72vw,320px);display:flex;flex-direction:column;align-items:center;gap:10px;height:76px;justify-content:center}
+#ltrack{width:100%;height:8px;border-radius:99px;background:#ffffff26;overflow:hidden;box-shadow:inset 0 1px 3px #0008}
+#lbar{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ffb320,#fff1a8);box-shadow:0 0 12px #ffcb45}
+#lpct{font:600 14px/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.14em;color:#fff3cfcc}
+#lgo{display:none;height:50px;padding:0 22px;white-space:nowrap;border-radius:99px;background:#00000059;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);border:1.5px solid #fff3cfd9;color:#fff;font:700 14px/1 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 14px #0008,inset 0 0 14px #fff3cf26;animation:lpulse 1.6s ease-in-out infinite}
+@keyframes lpulse{50%{box-shadow:0 6px 14px #0008,0 0 22px #ffe9bd88,inset 0 0 14px #fff3cf40}}
+#load.ready #ltrack,#load.ready #lpct{display:none}#load.ready #lgo{display:block}
+body.loading #back{z-index:7}body.loading{overflow:hidden}
+</style></head><body class="loading">
+<div id="load" role="status" aria-live="polite"><img src="scarab.webp" alt=""><h2>Долина Скарабея</h2>
+ <div id="lwrap"><div id="ltrack"><div id="lbar"></div></div><div id="lpct">0%</div><button id="lgo" type="button">Нажмите, чтобы начать</button></div></div>
 <style>
 #app{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(2px,.6vh,8px);padding:6px 12px 8px;background:linear-gradient(#12062a66,#12062a22 40%,#12062a88);overflow:clip}
 header{width:min(100%,860px);display:flex;align-items:center;gap:8px}
@@ -195,7 +209,7 @@ const calmDown=()=>{document.querySelectorAll('.coin').forEach(c=>c.remove());$(
 
 let lockUntil=0,stopped=false,t0=0,fxWin;
 async function spin(){
- if($('dlg').open)return;wake();
+ if($('dlg').open||document.body.classList.contains('loading'))return;wake();
  const now=performance.now();
  if(busy){if(!stopped&&now-t0>200){stopped=true;finishAll()}return}
  if(now<lockUntil)return;
@@ -254,6 +268,22 @@ $('snd').onclick=()=>{const on=!(st.snd||st.mus);st.snd=st.mus=on;wake();if(fx)f
 $('info').onclick=()=>{stopAuto();wake();play('click',.7);$('dlg').showModal()};$('close').onclick=()=>$('dlg').close();
 $('pay').innerHTML=SYM.map(s=>`<img src="${s.src}" alt=""><span>${s.name}, три одинаковых</span><b>×${s.pay}</b>`).join('')+`<img src="scarab.webp" alt=""><span>Два скарабея</span><b>×${TWO}</b><img src="scarab.webp" alt=""><span>Один скарабей</span><b>×${ONE}</b><img src="scarab.webp" alt=""><span>Всё поле из скарабеев (от общей ставки)</span><b>×${FIELD}</b>`;
 
+// --- Загрузка: настоящий прогресс по картинкам и звукам, старт по нажатию (звук включается только после касания)
+{
+ const imgs=[...new Set([...SYM.flatMap(s=>[s.src,s.src.replace('.','-blur.')]),'frame.webp','bg.webp'])];
+ const tasks=[...imgs.map(u=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=u})),...FX.map(n=>files[n])];
+ let done=0,shown=0,over=false;const total=tasks.length,T0=performance.now();
+ tasks.forEach(t=>Promise.resolve(t).then(()=>{done++},()=>{done++}));
+ setTimeout(()=>{done=total},15000);
+ const tick=()=>{
+  const target=Math.min(done/total,(performance.now()-T0)/700)*100;
+  shown=Math.min(target,shown+Math.max(.5,(target-shown)*.15));
+  $('lbar').style.width=shown+'%';$('lpct').textContent=Math.round(shown)+'%';
+  if(shown>=99.9&&done>=total){$('load').classList.add('ready');$('lgo').focus({preventScroll:true});return}
+  requestAnimationFrame(tick)};
+ requestAnimationFrame(tick);
+ $('lgo').onclick=()=>{if(over)return;over=true;wake();play('click',.7);document.body.classList.remove('loading');$('load').classList.add('out');setTimeout(()=>$('load').remove(),550)};
+}
 const start=d=>{if(!d||!d.coins&&d.coins!==0)try{d=JSON.parse(localStorage.getItem(KEY))}catch{}
  if(d&&Number.isSafeInteger(d.coins)&&d.coins>=0&&BETS.includes(d.bet))st={coins:d.coins,bet:d.bet,mus:d.mus!==false,snd:d.snd!==false};
  SYM.forEach(s=>{new Image().src=s.src.replace('.','-blur.')});[0,1,2].forEach(rest);tog();show()};

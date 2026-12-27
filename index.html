@@ -2,69 +2,134 @@
 <html lang="ru"><head><meta charset="utf-8">
 <title>Игры</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0c0f1a">
+<meta name="theme-color" content="#080a14">
+<script async src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root{color-scheme:dark;--bg:#0c0f1a;--card:#151a2b;--line:#252c45;--gold:#e8c26a;--text:#f2f4fb;--hint:#8b94b3}
+:root{color-scheme:dark;--bg:#080a14;--card:#12162a;--hint:#8b94b3;--text:#f2f4fb;--v:#8b5cf6;--c:#22d3ee;--nav:64px}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100dvh;background:radial-gradient(90% 60% at 50% 0,#1a2140 0,var(--bg) 70%) fixed;color:var(--text);font:500 16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:inherit;text-decoration:none}
-a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.wrap{width:min(100%,1040px);margin:0 auto;padding:0 16px}
-header{padding:22px 0 8px;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.brand{font-size:22px;font-weight:800;letter-spacing:.5px}
-.brand i{color:var(--gold);font-style:normal;margin-right:8px}
-header span{color:var(--hint);font-size:14px}
-h1{margin:28px 0 6px;font-size:clamp(28px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.5px}
-.lead{margin:0 0 28px;color:var(--hint);max-width:52ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
-.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
-a.card:hover,a.card:focus-visible{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 14px 34px #0008}
-.art{position:relative;aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden}
-.art img{height:70%;filter:drop-shadow(0 6px 12px #0009)}
-.art svg{height:70%}
-.art.a2 svg{width:84%;height:auto}
-.art.a1{background:linear-gradient(#0003,#0006),#3a1530 url(scarab-slot/bg.webp) center/cover}
-.art.a2{background:radial-gradient(circle at 50% 30%,#7a2fcf,#2a0f4a 70%)}
-.art.a3{background:repeating-linear-gradient(45deg,#11162a 0 14px,#141a30 14px 28px);color:var(--hint)}
-.art.a3 svg{height:38%;opacity:.6}
-.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
-.body h2{margin:0;font-size:20px;line-height:1.2}
-.body p{margin:0;color:var(--hint);font-size:14px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.tags b{padding:2px 10px;border-radius:99px;background:#ffffff0f;color:var(--text);font-size:12px;font-weight:600}
-.go{margin-top:auto;padding-top:12px;font-weight:700;color:var(--gold)}
-.soon{opacity:.75}.soon .go{color:var(--hint)}
-footer{margin:36px 0 28px;padding-top:18px;border-top:1px solid var(--line);color:var(--hint);font-size:13px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;background:radial-gradient(80% 40% at 0 0,#3b1d8f66,#0000 70%),radial-gradient(70% 40% at 100% 100%,#0e7fa044,#0000 70%),var(--bg);background-attachment:fixed;color:var(--text);font:500 16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;touch-action:manipulation;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.wrap{width:min(100%,560px);min-height:100dvh;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 16px calc(var(--nav) + 26px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:4px}
+.glass{display:flex;align-items:center;gap:9px;height:44px;padding:0 16px 0 5px;border-radius:99px;background:#ffffff0f;border:1px solid #ffffff1f;font-weight:600;font-size:15px;line-height:1;cursor:pointer;transition:background .2s,border-color .2s}
+@media (hover:hover){button.glass:hover{background:#ffffff1a;border-color:#ffffff33}}
+button.glass:active{transform:scale(.97)}
+:is(button,a):focus-visible{outline:3px solid #fff;outline-offset:3px}
+.ava{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,var(--v),var(--c));color:#fff;font-weight:700;font-size:16px}
+.ava img{width:100%;height:100%;object-fit:cover}
+#uname{max-width:min(34vw,150px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bal{padding:0 16px 0 12px;cursor:default;font-variant-numeric:tabular-nums;font-weight:700}
+.bal svg{flex:none;width:22px;height:22px}
+/* баннер */
+.banner{position:relative;display:block;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#2a2070;box-shadow:0 16px 36px #000a,0 0 0 1px #ffffff1a;isolation:isolate}
+.banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;transition:transform .6s}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080a14d9,#080a1455 55%,#0000),linear-gradient(#0000 50%,#080a14cc)}
+@media (hover:hover){.banner:hover img{transform:scale(1.04)}}
+.banner .in{position:absolute;z-index:2;left:18px;right:18px;bottom:16px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.banner h2{margin:0;max-width:11ch;font-size:clamp(22px,6.4vw,30px);line-height:1.1;font-weight:800;letter-spacing:-.3px;text-shadow:0 2px 12px #000}
+.play{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 22px 0 16px;border-radius:99px;background:#ffffff14;border:1.5px solid #ffffffd9;font-weight:700;font-size:15px;color:#fff;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:background .2s,box-shadow .2s}
+.play svg{width:16px;height:16px;fill:#fff}
+@media (hover:hover){.banner:hover .play,.tile:hover .play{background:#ffffff26;box-shadow:0 0 18px #ffffff33}}
+/* чипы */
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:38px;padding:0 18px;border-radius:99px;background:#ffffff0f;border:1px solid #ffffff1a;font-weight:600;font-size:14px;color:var(--hint);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.chip[aria-pressed=true]{background:linear-gradient(135deg,#8b5cf633,#22d3ee33);border-color:#8b5cf6aa;color:#fff}
+/* сетка */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tile{position:relative;display:block;aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:var(--card);box-shadow:0 8px 20px #0008,0 0 0 1px #ffffff14;transition:transform .2s,box-shadow .2s}
+.tile[hidden]{display:none}
+@media (hover:hover){a.tile:hover{transform:translateY(-3px);box-shadow:0 12px 26px #000a,0 0 0 1px #8b5cf6aa}}
+a.tile:active{transform:scale(.98)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 52%,#080a14ee)}
+.tile .name{position:absolute;z-index:2;left:12px;right:12px;bottom:12px;font-weight:700;font-size:15px;line-height:1.2;text-shadow:0 1px 8px #000}
+.badge{position:absolute;z-index:2;top:10px;left:10px;padding:4px 9px;border-radius:99px;background:linear-gradient(135deg,var(--v),var(--c));font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.tile.soon{display:grid;place-items:center;align-content:center;gap:8px;background:repeating-linear-gradient(45deg,#12162a 0 12px,#151a30 12px 24px);color:var(--hint);box-shadow:0 0 0 1px #ffffff0f}
+.tile.soon::after{display:none}
+.tile.soon svg{width:30px;height:30px;opacity:.7}
+.tile.soon span{font-size:13px;font-weight:600}
+footer{text-align:center;color:#8b94b399;font-size:12px}
+/* нижняя панель */
+nav{position:fixed;z-index:10;left:0;right:0;bottom:0;padding:0 max(10px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(10px,env(safe-area-inset-left));background:#0b0e1ccc;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid #ffffff14}
+nav .bar{width:min(100%,560px);height:var(--nav);margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:none;border:0;padding:0;font-size:11.5px;font-weight:600;color:var(--hint);cursor:pointer;transition:color .2s}
+nav button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current=true]{color:#fff}
+nav button[aria-current=true] svg{stroke:var(--c);filter:drop-shadow(0 0 6px #22d3eeaa)}
+/* профиль */
+#pdlg{width:min(88vw,340px);padding:24px 22px 22px;border:1px solid #ffffff1f;border-radius:24px;background:var(--card);color:var(--text);text-align:center;box-shadow:0 20px 50px #000c}
+#pdlg::backdrop{background:#000000a6}
+#pdlg .ava{width:84px;height:84px;margin:0 auto 12px;font-size:36px;box-shadow:0 8px 24px #8b5cf655}
+#pdlg h2{margin:0;font-size:21px;line-height:1.2;font-weight:700}
+#pdlg .un{margin:2px 0 0;color:var(--hint);font-size:14px}
+#pdlg .row{margin-top:18px;padding:12px 16px;border-radius:16px;background:#ffffff0f;display:flex;align-items:center;justify-content:space-between;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--hint)}
+#pdlg .row b{display:flex;align-items:center;gap:8px;font-size:20px;letter-spacing:0;color:var(--text);font-variant-numeric:tabular-nums}
+#pdlg .row svg{width:22px;height:22px}
+#pclose{position:absolute;top:10px;right:10px;width:36px;height:36px;padding:0;display:grid;place-items:center;border-radius:50%;background:#ffffff14;border:1px solid #ffffff1f;font-size:16px;line-height:1;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div class="wrap">
-<header><div class="brand"><i>◆</i>Игры</div></header>
-<h1>Выберите игру</h1>
-<p class="lead">Таблица выплат доступна в каждой игре.</p>
-<main class="grid">
-  <a class="card" href="scarab-slot/">
-    <div class="art a1"><img src="scarab-slot/scarab.webp" alt=""></div>
-    <div class="body"><h2>Долина Скарабея</h2><p>Египетский слот на три барабана. Пять линий, простые правила.</p>
-    <div class="tags"><b>3 барабана</b><b>до ×1000</b></div><div class="go">Играть →</div></div>
+<header class="top">
+  <button class="glass" id="prof" type="button" aria-label="Открыть профиль"><span class="ava" id="ava">?</span><span id="uname">Гость</span></button>
+  <div class="glass bal" aria-label="Баланс"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#coin"/></svg><span id="bal">0</span></div>
+</header>
+<main style="display:contents">
+  <a class="banner" href="scarab-slot/" aria-label="Играть в Долину Скарабея">
+    <img src="cover.webp" alt="">
+    <div class="in"><h2>Долина Скарабея</h2><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Играть</span></div>
   </a>
-  <a class="card" href="sweet-slot/">
-    <div class="art a2"><svg viewBox="0 0 300 100" aria-hidden="true"><use href="#c0" x="0" width="100" height="100"/><use href="#c1" x="100" width="100" height="100"/><use href="#c2" x="200" width="100" height="100"/></svg></div>
-    <div class="body"><h2>Сладкая лавина</h2><p>Поле 6×5, выигрыш за 8 одинаковых где угодно, каскады и бесплатные вращения с множителем.</p>
-    <div class="tags"><b>6×5</b><b>Каскады</b></div><div class="go">Играть →</div></div>
-  </a>
-  <div class="card soon" aria-disabled="true">
-    <div class="art a3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
-    <div class="body"><h2>Новая игра</h2><p>Ещё одна игра в разработке. Следите за обновлениями.</p>
-    <div class="tags"><b>Скоро</b></div><div class="go">Совсем скоро</div></div>
+  <div class="chips" role="group" aria-label="Категории">
+    <button class="chip" type="button" data-f="all" aria-pressed="true">Все</button>
+    <button class="chip" type="button" data-f="slots" aria-pressed="false">Слоты</button>
+    <button class="chip" type="button" data-f="new" aria-pressed="false">Новинки</button>
   </div>
+  <section class="grid" id="grid" aria-label="Игры">
+    <a class="tile" href="scarab-slot/" data-c="all slots new"><img src="cover.webp" alt=""><span class="badge">Новинка</span><span class="name">Долина Скарабея</span></a>
+    <div class="tile soon" data-c="all slots" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Скоро</span></div>
+    <div class="tile soon" data-c="all slots" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Скоро</span></div>
+    <div class="tile soon" data-c="all slots" aria-disabled="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span>Скоро</span></div>
+  </section>
 </main>
-<footer>Играйте ответственно; только для совершеннолетних.</footer>
+<footer>Играйте ответственно · 18+</footer>
 </div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<radialGradient id="lr" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ff9aa8"/><stop offset=".55" stop-color="#e0243f"/><stop offset="1" stop-color="#8a0f2a"/></radialGradient>
-<radialGradient id="ly" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fff2a0"/><stop offset=".55" stop-color="#ffc933"/><stop offset="1" stop-color="#b8750a"/></radialGradient>
-<radialGradient id="lk" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffc0e4"/><stop offset=".55" stop-color="#ff4fa8"/><stop offset="1" stop-color="#a0155f"/></radialGradient></defs>
-<symbol id="c0" viewBox="0 0 100 100"><path d="M50 90C16 63 6 45 6 30 6 16 17 8 30 8c8 0 15 4 20 11 5-7 12-11 20-11 13 0 24 8 24 22 0 15-10 33-44 60z" fill="url(#lr)"/></symbol>
-<symbol id="c1" viewBox="0 0 100 100"><polygon points="50,5 62,36 95,38 69,58 78,92 50,73 22,92 31,58 5,38 38,36" fill="url(#ly)" stroke="#b8750a" stroke-width="3" stroke-linejoin="round"/></symbol>
-<symbol id="c2" viewBox="0 0 100 100"><polygon points="28,50 4,32 4,68" fill="#ff4fa8"/><polygon points="72,50 96,32 96,68" fill="#ff4fa8"/><circle cx="50" cy="50" r="28" fill="url(#lk)"/></symbol></svg>
+<nav aria-label="Навигация"><div class="bar">
+  <button type="button" id="n-home" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Лобби</button>
+  <button type="button" id="n-games"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Игры</button>
+  <button type="button" id="n-prof"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>Профиль</button>
+</div></nav>
+<dialog id="pdlg" aria-label="Профиль">
+  <button id="pclose" type="button" aria-label="Закрыть">✕</button>
+  <div class="ava" id="pava">?</div>
+  <h2 id="pname">Гость</h2><p class="un" id="puser"></p>
+  <div class="row">Баланс<b><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#coin"/></svg><span id="pbal">0</span></b></div>
+</dialog>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="cg" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#fff6b8"/><stop offset=".5" stop-color="#f5b81f"/><stop offset="1" stop-color="#a86205"/></radialGradient><symbol id="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="url(#cg)" stroke="#7a4303" stroke-width="1"/><circle cx="12" cy="12" r="8.4" fill="none" stroke="#fff0a0" stroke-opacity=".7" stroke-width=".7"/><g fill="none" stroke="#8a4f06" stroke-width="1.4" stroke-linecap="round"><ellipse cx="12" cy="8.4" rx="2.1" ry="2.6"/><path d="M12 11V18M9 13.6h6"/></g></symbol></defs></svg>
+<script>
+{
+const $=i=>document.getElementById(i),fmt=n=>n.toLocaleString('ru-RU');
+const coins=()=>{try{const c=JSON.parse(localStorage.getItem('scarab-valley'))?.coins;return Number.isSafeInteger(c)&&c>=0?c:1000}catch{return 1000}};
+const showBal=()=>{$('bal').textContent=$('pbal').textContent=fmt(coins())};
+const setAva=(el,u)=>{const name=[u.first_name,u.last_name].filter(Boolean).join(' ')||'Гость';el.textContent='';
+ if(u.photo_url){const i=new Image();i.alt='';i.referrerPolicy='no-referrer';i.src=u.photo_url;i.onerror=()=>{el.textContent=(name[0]||'?').toUpperCase()};el.append(i)}else el.textContent=(name[0]||'?').toUpperCase()};
+const showUser=()=>{const tg=window.Telegram?.WebApp;if(tg){try{tg.ready();tg.expand()}catch{}}
+ const u=tg?.initDataUnsafe?.user||{};const name=[u.first_name,u.last_name].filter(Boolean).join(' ')||'Гость';
+ $('uname').textContent=$('pname').textContent=name;$('puser').textContent=u.username?'@'+u.username:'';setAva($('ava'),u);setAva($('pava'),u)};
+const openProf=()=>{showBal();$('pdlg').showModal()};
+$('prof').onclick=$('n-prof').onclick=openProf;$('pclose').onclick=()=>$('pdlg').close();
+$('pdlg').addEventListener('click',e=>{if(e.target!==$('pdlg'))return;const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()});
+// категории
+const chips=[...document.querySelectorAll('.chip')];
+const filter=f=>{chips.forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===f));document.querySelectorAll('.tile').forEach(t=>t.hidden=!t.dataset.c.split(' ').includes(f))};
+chips.forEach(c=>c.onclick=()=>filter(c.dataset.f));
+// нижняя панель
+const cur=id=>['n-home','n-games'].forEach(n=>$(n).toggleAttribute('aria-current',n===id));
+$('n-home').onclick=()=>{cur('n-home');scrollTo({top:0,behavior:'smooth'})};
+$('n-games').onclick=()=>{cur('n-games');filter('all');$('grid').scrollIntoView({behavior:'smooth',block:'start'})};
+showBal();showUser();addEventListener('load',showUser);
+addEventListener('pageshow',showBal);addEventListener('storage',showBal);document.addEventListener('visibilitychange',()=>{if(!document.hidden)showBal()});
+}
+</script>
 </body></html>
